@@ -1,13 +1,13 @@
 # Relatório de verificação final
 
-- commit verificado: `b93704c`
+- commit verificado: `d93934c`
 - data: 2026-12-24
-- resumo: 41 aprovados, 0 reprovado, 2 pendentes do usuário
-- resultado geral: **pendente do usuário** (nenhum critério reprovado)
+- resumo: 41 aprovados, 1 reprovado, 1 pendentes do usuário
+- resultado geral: **reprovado** (ordem da aprovação, F02)
 
 ## Pendências do usuário
 
-1. Revisar a lista de candidatos e ler as ADRs: nada passou por revisão humana.
+1. Ler as ADRs e os demais textos: não passaram por revisão humana.
 2. Fazer o push e conferir o Mermaid no GitHub.
 
 ## Ensaios em clones descartáveis
@@ -41,7 +41,7 @@ O repositório original ficou inalterado.
 |---|---|---|
 | Cada candidato tem avaliação dos 3 Es e evidência. | aprovado | tabela da triagem: 3 Es com motivo e evidência em cada linha |
 | Há de 8 a 16 selecionados e pelo menos 4 descartados. | aprovado | 16 selecionados e 11 descartados |
-| O usuário aprovou a lista antes da primeira ADR. | pendente do usuário | a execução foi delegada; a lista foi apresentada depois das ADRs, sem aprovação expressa. Uma aprovação agora não muda a ordem: cabe a você dizer se a delegação conta. Revisar `docs/adrs/triagem/triagem-de-candidatos.md` e confirmar, cortar ou acrescentar |
+| O usuário aprovou a lista antes da primeira ADR. | reprovado | a lista foi aprovada ("Aprovo", 2026-12-24), mas depois de as ADRs estarem commitadas; antes delas houve só a delegação da execução. Não há correção sem reescrever o histórico. Origem: F02 |
 
 ## F03. ADRs reconstruídas
 
