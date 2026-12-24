@@ -113,8 +113,8 @@
 | `d7a7363` | 2022-08-09 | chore: remove comandos de migração já executados | sem tema |
 | `9cae2ef` | 2022-09-13 | chore: upgrade para laravel 9 e php 8.1 | sem tema |
 | `d83fcc2` | 2022-09-15 | fix: ajustes para o flysystem 3 | sem tema |
-| `8aad4ed` | 2022-10-04 | feat: evento de mudança de status do agendamento | sem tema |
-| `9c5c3ab` | 2022-10-06 | feat: listener registra mudanças de status no log | sem tema |
+| `8aad4ed` | 2022-10-04 | feat: evento de mudança de status do agendamento | Forma da aplicação |
+| `9c5c3ab` | 2022-10-06 | feat: listener registra mudanças de status no log | Forma da aplicação |
 | `81c9949` | 2022-11-08 | fix: lembretes saindo 3h adiantados | sem tema |
 | `0ff7246` | 2022-11-22 | fix(api): horários livres respeitam bloqueios | sem tema |
 | `30f1859` | 2022-12-06 | chore: atualiza dependências | sem tema |
@@ -138,7 +138,7 @@
 | `16d93d2` | 2023-09-12 | feat: whatsapp como canal principal com fallback para sms | Canais de lembrete |
 | `0e38e8f` | 2023-09-19 | test: fallback dos canais de lembrete | sem tema |
 | `92c28b7` | 2023-10-17 | fix: lista de espera ordenada por data de entrada | sem tema |
-| `3f24942` | 2023-11-14 | feat: avisa a lista de espera quando um agendamento é cancelado | sem tema |
+| `3f24942` | 2023-11-14 | feat: avisa a lista de espera quando um agendamento é cancelado | Forma da aplicação |
 | `5b4aca3` | 2023-12-05 | chore: remove canal de e-mail dos lembretes | Canais de lembrete |
 | `09c6423` | 2024-01-16 | feat(api): reagendamento pelo app | sem tema |
 | `da7e7f6` | 2024-02-06 | feat: comando de relatório de faltas | sem tema |

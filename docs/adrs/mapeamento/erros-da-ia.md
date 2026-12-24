@@ -31,3 +31,9 @@ Erros que de fato aconteceram neste trabalho. Formato: `ERR-NN`, com o que a IA 
 - evidência: o commit `69b2887` definiu a lista como `'*'`, mas o commit `40d1dc9` a deixou vazia; no HEAD a propriedade não tem valor.
 - correção: a ADR-009 descreve a mudança e o HLD registra o ponto como risco.
 - etapa: rascunho do plugin e ADRs
+
+### ERR-06: candidato sugerido pelo plugin omitido da triagem
+- afirmação da IA: a triagem foi apresentada como a lista completa dos candidatos avaliados.
+- evidência: o rascunho do `adr-analyzer` propunha o evento de mudança de status (commits `8aad4ed`, `9c5c3ab`, `3f24942`), que não constava como selecionado nem como descartado.
+- correção: registrado como descartado C-27.
+- etapa: triagem

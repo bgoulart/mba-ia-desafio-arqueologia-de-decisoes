@@ -75,3 +75,4 @@ O [índice](docs/adrs/README.md#candidatos-avaliados-que-não-viraram-adr) justi
 - Monitoramento de erros com Sentry
 - Extrair a disponibilidade para um serviço
 - Identificar a clínica da API por cabeçalho após a unificação
+- Evento de mudança de status do agendamento com listeners

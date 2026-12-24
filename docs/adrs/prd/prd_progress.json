@@ -8,12 +8,12 @@
       "priority": 1,
       "wave": 1,
       "dependencies": [],
-      "status": "pending",
+      "status": "implemented",
       "cycles": 0,
       "failure_reason": null,
       "report_path": null,
       "started_at": null,
-      "updated_at": "2026-12-24T22:54:07Z",
+      "updated_at": "2026-12-24T12:00:00Z",
       "completed_at": null
     },
     "F02": {
@@ -23,12 +23,12 @@
       "dependencies": [
         "F01"
       ],
-      "status": "pending",
+      "status": "implemented",
       "cycles": 0,
       "failure_reason": null,
       "report_path": null,
       "started_at": null,
-      "updated_at": "2026-12-24T22:54:07Z",
+      "updated_at": "2026-12-24T12:00:00Z",
       "completed_at": null
     },
     "F03": {
@@ -38,12 +38,12 @@
       "dependencies": [
         "F02"
       ],
-      "status": "pending",
+      "status": "implemented",
       "cycles": 0,
       "failure_reason": null,
       "report_path": null,
       "started_at": null,
-      "updated_at": "2026-12-24T22:54:07Z",
+      "updated_at": "2026-12-24T12:00:00Z",
       "completed_at": null
     },
     "F04": {
@@ -54,12 +54,12 @@
         "F02",
         "F03"
       ],
-      "status": "pending",
+      "status": "implemented",
       "cycles": 0,
       "failure_reason": null,
       "report_path": null,
       "started_at": null,
-      "updated_at": "2026-12-24T22:54:07Z",
+      "updated_at": "2026-12-24T12:00:00Z",
       "completed_at": null
     },
     "F05": {
@@ -70,12 +70,12 @@
         "F01",
         "F03"
       ],
-      "status": "pending",
+      "status": "implemented",
       "cycles": 0,
       "failure_reason": null,
       "report_path": null,
       "started_at": null,
-      "updated_at": "2026-12-24T22:54:07Z",
+      "updated_at": "2026-12-24T12:00:00Z",
       "completed_at": null
     },
     "F06": {
@@ -86,12 +86,12 @@
         "F01",
         "F05"
       ],
-      "status": "pending",
+      "status": "implemented",
       "cycles": 0,
       "failure_reason": null,
       "report_path": null,
       "started_at": null,
-      "updated_at": "2026-12-24T22:54:07Z",
+      "updated_at": "2026-12-24T12:00:00Z",
       "completed_at": null
     },
     "F07": {
@@ -105,12 +105,12 @@
         "F05",
         "F06"
       ],
-      "status": "pending",
+      "status": "implemented",
       "cycles": 0,
       "failure_reason": null,
       "report_path": null,
       "started_at": null,
-      "updated_at": "2026-12-24T22:54:07Z",
+      "updated_at": "2026-12-24T12:00:00Z",
       "completed_at": null
     },
     "F08": {
@@ -124,12 +124,12 @@
         "F06",
         "F07"
       ],
-      "status": "pending",
+      "status": "implemented",
       "cycles": 0,
       "failure_reason": null,
       "report_path": null,
       "started_at": null,
-      "updated_at": "2026-12-24T22:54:07Z",
+      "updated_at": "2026-12-24T12:00:00Z",
       "completed_at": null
     }
   }
