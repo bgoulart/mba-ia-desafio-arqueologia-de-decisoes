@@ -35,23 +35,55 @@ As ADRs foram escritas direto das fontes, e não a partir do `adr-generator`; o 
 
 ## Prompts usados
 
-Delegação da execução, escrita pelo autor do trabalho:
+Os textos abaixo são os que foram enviados, copiados do registro da sessão. `[...]` marca caminhos locais cortados. Os prompts do autor são curtos porque o detalhe de cada etapa veio das skills (`prd-writer` e `spec-writer`) e das specs que elas geraram; os prompts longos aos agentes foram escritos pela IA.
+
+### Escritos pelo autor
+
+**Definir o trabalho.** O enunciado inteiro entra como contexto, e a skill conduz uma entrevista antes de escrever o PRD:
+
+```text
+/prd-writer @README.md
+```
+
+**Dimensionar antes de gerar.** Pedir o tamanho do plano antes das specs:
+
+```text
+/spec-writer das features, mas antes responda quantas waves e quantas features
+```
+
+**Restringir o ambiente.** Levou a compilação dos diagramas para um contêiner descartável:
+
+```text
+Não quero instalar Java na máquina, tem que ficar tudo dentro do docker
+```
+
+**Delegar a execução.** A partir daqui a IA seguiu sem parar para aprovação, o que explica a lista de candidatos ter sido aprovada depois das ADRs:
 
 ```text
 Então faça todas as features, tens permissão para fazer todas essas features
 ```
 
-Mapeamento e candidatos, enviado pela IA ao `adr-analyzer`:
+**Cobrar a conferência contra a fonte.** A pergunta fez a IA reler o enunciado em vez do próprio PRD, e descobrir que o critério que ela marcava como reprovado não vinha dele:
+
+```text
+De acordo com o enunciado, tudo foi feito?
+```
+
+### Escritos pela IA para os agentes
+
+**Mapeamento e candidatos**, enviado ao `adr-analyzer`:
 
 ```text
 Repositório: [...] (Laravel 10, sistema de agendamento). Faça o mapeamento (fase 1) e, em seguida, a identificação de ADRs potenciais (fase 2) para todos os módulos, sem pedir confirmação. Fontes: código, histórico git até 683762f e os rastros em contexto/, docs/ARQUITETURA.md e docs/postmortems/. Grave TUDO apenas em docs/adrs/mapeamento/rascunho/ (use como output-dir), nada fora dali. Escreva em pt-BR. Não faça commit. Na resposta final, liste os candidatos com os hashes que você usou, em no máximo 40 linhas.
 ```
 
-Restrição de ambiente, escrita pelo autor do trabalho:
+**Contraprova de uma decisão**, enviado ao `adr-generator` (o mesmo modelo serviu para a unificação do banco e para a AWS):
 
 ```text
-Não quero instalar Java na máquina, tem que ficar tudo dentro do docker
+Gere um ADR em pt-BR a partir do arquivo [...]/whatsapp-principal-com-fallback-para-sms.md (--language=pt-BR, --output-dir=[...]). Repositório: [...] (só leitura: não altere, não crie e não commite nada dentro dele; escreva apenas na pasta de saída). Não leia docs/adrs/ADR-*.md. Retorne o caminho do arquivo gerado.
 ```
+
+A proibição de ler as ADRs já escritas manteve o rascunho independente: foi ele que apontou que o SMS só entra quando o erro aparece no envio, sem confirmação de entrega, e o ponto entrou na ADR-014.
 
 ## Erros da IA
 
