@@ -20,7 +20,7 @@ Em 12/04/2022 a migração de 380 schemas levou cerca de 5h30 e clínicas ficara
 
 ## Decisão
 
-Todas as tabelas da clínica ganham uma coluna de clínica; um escopo global filtra e preenche o campo; um middleware identifica a clínica do usuário ou do token. A ata também previa que os jobs carregassem a clínica no payload, mas o código não seguiu esse ponto: no commit que removeu o schema por clínica, o job de lembrete deixou de receber a clínica e passou a buscar o agendamento só pelo identificador. O motivo é o deploy: a migration roda uma vez só e não há estado misto. A migração só começaria depois de a criptografia por campo estar em produção.
+Todas as tabelas da clínica ganham uma coluna de clínica; um escopo global filtra e preenche o campo; um middleware identifica a clínica do usuário ou do token. A ata também previa que os jobs carregassem a clínica no payload, mas o código não seguiu esse ponto: no commit que removeu o schema por clínica, o job de lembrete deixou de receber a clínica e passou a buscar o agendamento só pelo identificador. Sobre esse ponto adota-se o código, que mostra o que de fato foi implementado. O motivo é o deploy: a migration roda uma vez só e não há estado misto. A migração só começaria depois de a criptografia por campo estar em produção.
 
 **Divergência entre fontes:** a ata de 20/05/2022 diz que o motivo é o deploy e que a redução de custo foi efeito colateral, não motivo. Uma mensagem de 17/10/2023 no canal geral diz que a unificação foi para economizar no RDS, e a resposta confirma apenas que a conta caiu. Adota-se a ata: é o registro feito na reunião em que se decidiu, pelos participantes, e traz a ressalva explícita; a mensagem é uma lembrança posterior, escrita para um slide.
 

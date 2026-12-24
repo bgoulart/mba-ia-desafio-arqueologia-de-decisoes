@@ -20,6 +20,8 @@ O app do paciente precisava de uma API, e até então tudo era Blade. Um app pub
 
 Expor uma API REST em /api/v1 dentro do mesmo monólito. Uma mudança incompatível vira uma v2, com a v1 viva até a atualização dos apps.
 
+**Divergência entre fontes:** o documento de arquitetura de 2019 previa uma API GraphQL; a conversa de 2021 decide REST e não menciona GraphQL. Adota-se a conversa de 2021: é o registro da decisão implementada, e o código expõe REST. O documento de 2019 listava a API como próximo passo.
+
 ## Consequências
 
 ### Positivas
