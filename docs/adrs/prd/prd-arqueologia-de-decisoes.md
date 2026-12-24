@@ -373,7 +373,7 @@ graph TD
 - [ ] De 8 a 16 arquivos no padrão de nome, numerados de 001 sem buracos, em ordem de data.
 - [ ] Cada ADR tem status válido, data AAAA-MM-DD e todas as seções.
 - [ ] Cada ADR trata de uma única decisão.
-- [ ] Cada ADR cita pelo menos 1 hash e 1 caminho existentes.
+- [ ] Cada ADR cita pelo menos 1 hash e 1 caminho, e todos os hashes e caminhos citados existem.
 - [ ] A data de cada ADR coincide com um commit ou rastro citado e cai na janela da decisão.
 - [ ] Lacunas aparecem como `Needs Input`, com o que falta saber.
 - [ ] Divergências aparecem com a fonte adotada e a justificativa.
