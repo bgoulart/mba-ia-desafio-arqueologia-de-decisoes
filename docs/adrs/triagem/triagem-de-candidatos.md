@@ -74,14 +74,14 @@ Origem: os 3 Es são a regra do curso citada no enunciado. A lista do curso de "
 - itens da F01: EV-032, EV-033
 - janela: 2020-03-10 a 2020-03-10
 - evidências: `850b301`; `app/Lembretes/CanalLembrete.php`, `app/Lembretes/FabricaDeCanais.php`
-- relações previstas: relates to C-06 (conversa de 10/03/2020 cria a interface junto com o SMS); relates to C-16 (commit 5b4aca3 apaga uma implementação da interface)
+- relações previstas: relates to C-16 (commit 5b4aca3 apaga uma implementação da interface)
 - ADR: [ADR-005: Canais de lembrete atrás de uma interface](../ADR-005-canais-de-lembrete-atras-de-uma-interface.md)
 
 ### C-06: SMS via Twilio como canal de lembrete
 - itens da F01: EV-031, EV-034
 - janela: 2020-03-10 a 2020-03-16
 - evidências: `8aad430`; `app/Lembretes/Canais/SmsTwilio.php`, `config/lembretes.php`
-- relações previstas: depends on C-05 (conversa de 10/03/2020: o SMS é implementação da interface); amended by C-14 (anúncio de 12/09/2023: SMS vira fallback); relates to C-05 (conversa de 10/03/2020: o SMS é implementação da interface)
+- relações previstas: depends on C-05 (conversa de 10/03/2020: o SMS é implementação da interface); amended by C-14 (anúncio de 12/09/2023: SMS vira fallback)
 - ADR: [ADR-006: SMS via Twilio como canal de lembrete](../ADR-006-sms-via-twilio-como-canal-de-lembrete.md)
 
 ### C-07: API REST versionada na URL para o app do paciente
@@ -123,14 +123,14 @@ Origem: os 3 Es são a regra do curso citada no enunciado. A lista do curso de "
 - itens da F01: EV-056, EV-059
 - janela: 2022-05-03 a 2022-05-17
 - evidências: `1be1d22`, `98ff77d`, `1896d92`; `app/Models/Paciente.php`, `app/Models/Agendamento.php`, `app/Criptografia/HashCpf.php`
-- relações previstas: relates to C-13 (e-mail da DPO e ata: unificar só depois de criptografar)
+- relações previstas: nenhuma
 - ADR: [ADR-012: Criptografar CPF e notas clínicas por campo](../ADR-012-criptografia-por-campo-de-cpf-e-notas-clinicas.md)
 
 ### C-13: Schema único com coluna de clínica e escopo global
 - itens da F01: EV-015, EV-023, EV-018
 - janela: 2022-05-03 a 2022-06-28
 - evidências: `396964c`, `e75b0d0`, `08fab1a`, `f60eb60`, `f61f605`, `827b1b7`, `81c9949`; `app/Tenancy/TenantScope.php`, `app/Tenancy/BelongsToTenant.php`, `app/Jobs/EnviarLembreteAgendamento.php`, `database/migrations/2022_06_09_162000_add_tenant_id_to_tabelas_da_clinica.php`
-- relações previstas: supersedes C-03 (ata de 20/05/2022 e commit 827b1b7); depends on C-12 (e-mail da DPO e ata: unificar só depois de criptografar); relates to C-08 (commit 9356b12); relates to C-12 (e-mail da DPO e ata: unificar só depois de criptografar)
+- relações previstas: supersedes C-03 (ata de 20/05/2022 e commit 827b1b7); depends on C-12 (e-mail da DPO e ata: unificar só depois de criptografar); relates to C-08 (commit 9356b12)
 - ADR: [ADR-013: Schema único com coluna de clínica e escopo global](../ADR-013-schema-unico-com-coluna-tenant-id.md)
 
 ### C-14: WhatsApp como canal principal, com SMS de fallback
