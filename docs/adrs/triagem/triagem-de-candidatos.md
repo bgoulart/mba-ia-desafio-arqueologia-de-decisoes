@@ -21,7 +21,7 @@ Origem: os 3 Es são a regra do curso citada no enunciado. A lista do curso de "
 | C-06 | SMS via Twilio como canal de lembrete | selecionado | sim: introduz um sistema externo e um novo canal com o paciente | sim: há um canal SMS que chama a API da Twilio | sim: o SMS continua em uso, hoje como fallback | 2020-03-10 | `8aad430` |
 | C-07 | API REST versionada na URL para o app do paciente | selecionado | sim: define o contrato com o app do paciente | sim: todas as rotas da API estão sob o prefixo v1 | sim: o app 3.0 seguia na v1 em 2023 | 2021-02-17 | `c1f87bc`, `5d1b376`, `4f09b9c` |
 | C-08 | Tokens opacos do Sanctum para autenticar o app | selecionado | sim: define a autenticação de todos os pacientes no app | sim: as rotas usam o guard do Sanctum | sim: em uso desde 2021 | 2021-02-17 | `4381c6b`, `e75f608`, `9356b12` |
-| C-09 | Hospedar a produção na AWS no lugar da VPS | selecionado | sim: muda onde banco, cache, aplicação e worker rodam | sim: o script de deploy e o cron da VPS foram removidos | sim: não há registro de retorno | 2021-06-07 | `69b2887`, `cad4e26`, `d93c79b` |
+| C-09 | Hospedar a produção na AWS no lugar da VPS | selecionado | sim: muda onde banco, cache, aplicação e worker rodam | sim: o script de deploy e o cron da VPS foram removidos | sim: não há registro de retorno | 2021-06-07 | `69b2887`, `40d1dc9`, `cad4e26` |
 | C-10 | Anexos no S3 com URL pré-assinada | selecionado | sim: muda onde ficam os exames e documentos dos pacientes | sim: há um componente de anexos sobre o disco s3 | sim: em uso desde 2021 | 2021-08-10 | `72295a3`, `1eec607`, `220dd2e` |
 | C-11 | Sessões do painel no Redis | selecionado | sim: é o que permite mais de uma instância da aplicação | sim: o driver de sessão configurado é o Redis | sim: em uso desde 2021 | 2021-08-10 | `4e96d46` |
 | C-12 | Criptografar CPF e notas clínicas por campo | selecionado | sim: muda como dados sensíveis são gravados e pesquisados | sim: há casts de criptografia e uma coluna de hash | sim: em uso desde 2022 | 2022-05-04 | `1be1d22`, `98ff77d`, `1896d92` |
@@ -101,7 +101,7 @@ Origem: os 3 Es são a regra do curso citada no enunciado. A lista do curso de "
 ### C-09: Hospedar a produção na AWS no lugar da VPS
 - itens da F01: EV-049, EV-048, EV-050
 - janela: 2021-05-11 a 2021-06-15
-- evidências: `69b2887`, `cad4e26`, `d93c79b`; `scripts/deploy.sh`, `app/Http/Middleware/TrustProxies.php`
+- evidências: `69b2887`, `40d1dc9`, `cad4e26`, `d93c79b`; `scripts/deploy.sh`, `app/Http/Middleware/TrustProxies.php`
 - relações previstas: relates to C-04 (conversa de 12/02/2020 condiciona SQS a ir para a AWS)
 - ADR: [ADR-009: Hospedar a produção na AWS no lugar da VPS](../ADR-009-migracao-da-vps-para-a-aws.md)
 
