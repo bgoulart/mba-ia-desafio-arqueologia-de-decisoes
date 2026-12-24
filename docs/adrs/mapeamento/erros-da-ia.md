@@ -25,3 +25,9 @@ Erros que de fato aconteceram neste trabalho. Formato: `ERR-NN`, com o que a IA 
 - evidência: `contexto/slack/arquitetura.md` (2021-06-07) só anuncia o fim da migração; nenhuma fonte registra avaliação.
 - correção: a opção foi trocada por `Needs Input`.
 - etapa: ADRs
+
+### ERR-05: confiança no balanceador afirmada sem valer no HEAD
+- afirmação da IA: o rascunho do plugin e a primeira versão da ADR-009 apresentavam `app/Http/Middleware/TrustProxies.php` como prova de que a aplicação confia no balanceador.
+- evidência: o commit `69b2887` definiu a lista como `'*'`, mas o commit `40d1dc9` a deixou vazia; no HEAD a propriedade não tem valor.
+- correção: a ADR-009 descreve a mudança e o HLD registra o ponto como risco.
+- etapa: rascunho do plugin e ADRs
