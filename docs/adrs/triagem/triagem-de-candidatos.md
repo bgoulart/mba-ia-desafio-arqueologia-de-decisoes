@@ -227,7 +227,8 @@ Origem: os 3 Es são a regra do curso citada no enunciado. A lista do curso de "
 
 - data: 2026-12-24
 - o usuário **não revisou esta lista** antes da escrita das ADRs.
-- depois das ADRs, a lista foi apresentada na conversa, com a proposta de registrar o candidato que faltava como descartado. Resposta transcrita: "Arrume tudo". Ela autoriza a correção; **não há aprovação expressa da lista**.
+- depois das ADRs, a lista foi apresentada na conversa, com a proposta de registrar o candidato que faltava como descartado. Resposta transcrita: "Arrume tudo". Ela autoriza a correção; **não há aprovação expressa nessa resposta**.
+- aprovação expressa, em 2026-12-24, à pergunta "Você aprova a lista de candidatos como está (16 ADRs e 11 descartes)?": "Aprovo". Ela veio **depois** de as ADRs estarem escritas e commitadas.
 - resposta transcrita, que delegou a execução: "Então faça todas as features, tens permissão para fazer todas essas features"
 - IDs seguidos sob essa delegação: C-01 a C-16 selecionados; C-17 a C-27 descartados.
 - cortes ou acréscimos pedidos depois exigem renumerar as ADRs e refazer os links.

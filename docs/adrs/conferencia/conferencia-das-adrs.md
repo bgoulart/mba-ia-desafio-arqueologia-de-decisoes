@@ -8,7 +8,7 @@ Conferidas em 2026-12-24 contra o código, o histórico até `683762f` e os rast
 - O plugin adrs-management entrou como rascunho e contraprova: `adr-analyzer` sobre o repositório e `adr-generator` só para os candidatos da unificação do banco, da AWS e do WhatsApp. As demais ADRs não passaram pelo gerador.
 - `adr-link` não foi usado; as relações vieram das fontes.
 - Verificação automática: todo hash e caminho entre crases existe, os links entre ADRs abrem, datas em ordem, status válidos.
-- Leitura humana: **pendente**. O usuário não revisou a lista nem os textos.
+- Leitura humana: **pendente**. O usuário aprovou a lista de candidatos depois das ADRs escritas, e não revisou os textos.
 
 ## Por ADR
 

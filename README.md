@@ -20,7 +20,7 @@ Reconstrução das decisões de arquitetura do Horalis a partir do código, do h
 | plugin `adrs-management`, agente `adr-analyzer` | rascunho de mapeamento e candidatos, usado como contraprova |
 | plugin `adrs-management`, agente `adr-generator` | rascunho de três decisões (unificação do banco, AWS e WhatsApp), usado como contraprova |
 
-As ADRs foram escritas direto das fontes, e não a partir do `adr-generator`; o `adr-link` e o gerador de C4 não foram usados. A lista de candidatos e os textos **não passaram por revisão humana**: a execução foi delegada à IA.
+As ADRs foram escritas direto das fontes, e não a partir do `adr-generator`; o `adr-link` e o gerador de C4 não foram usados. A execução foi delegada à IA. A lista de candidatos foi aprovada pelo autor **depois** de as ADRs estarem escritas, e os textos **não passaram por revisão humana**.
 
 ## Ordem de trabalho
 
