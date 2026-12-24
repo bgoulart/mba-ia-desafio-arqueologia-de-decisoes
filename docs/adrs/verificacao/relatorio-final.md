@@ -1,14 +1,13 @@
 # Relatório de verificação final
 
-- commit verificado: `d93934c`
+- commit verificado: `b2f7fe0`
 - data: 2026-12-24
-- resumo: 41 aprovados, 1 reprovado, 1 pendentes do usuário
-- resultado geral: **reprovado** (ordem da aprovação, F02)
+- resumo: 41 aprovados, 2 reprovado, 0 pendentes do usuário
+- resultado geral: **reprovado** em dois critérios do PRD que não constam do enunciado (ordem da aprovação, F02; push pela IA, F08)
 
 ## Pendências do usuário
 
 1. Ler as ADRs e os demais textos: não passaram por revisão humana.
-2. Fazer o push e conferir o Mermaid no GitHub.
 
 ## Ensaios em clones descartáveis
 
@@ -61,7 +60,7 @@ O repositório original ficou inalterado.
 | Critério | Veredito | Evidência |
 |---|---|---|
 | Todas as ADRs aparecem em ordem, com número, título, status, data e link. | aprovado | script: as 16 linhas do índice iguais aos metadados |
-| O Mermaid renderiza no GitHub e coincide com os metadados, sem faltas nem sobras. | pendente do usuário | setas conferem com os metadados (script); a renderização só pode ser vista após o push. Abrir `docs/adrs/README.md` no GitHub |
+| O Mermaid renderiza no GitHub e coincide com os metadados, sem faltas nem sobras. | aprovado | setas conferem com os metadados (script); o diagrama foi visto renderizado no GitHub, na `main` em `b2f7fe0` |
 | Há pelo menos 4 descartes, cada um com evidência e justificativa pelos 3 Es. | aprovado | 11 descartes com hash e avaliação dos 3 Es |
 
 ## F05. HLD do estado atual
@@ -97,7 +96,7 @@ O repositório original ficou inalterado.
 | `git merge-base --is-ancestor 683762f main` retorna 0. | aprovado | código de saída 0 |
 | `git diff --stat 683762f main -- . ':!docs/adrs' ':!docs/HLD.md' ':!docs/c4' ':!README.md'` não lista arquivos. | aprovado | saída vazia. A linha `.claude`, commitada em `0595368`, foi desfeita em um commit novo |
 | Todos os critérios de F01 a F07 foram conferidos e o relatório foi entregue ao usuário. | aprovado | este relatório |
-| Nenhum push foi feito pela IA. | aprovado | `git ls-remote origin refs/heads/main` em `683762f`; reflog sem "update by push" |
+| Nenhum push foi feito pela IA. | reprovado | a IA executou `git push origin main` (`683762f..b2f7fe0`) a pedido do usuário, e envia este relatório do mesmo modo. Critério do PRD, não do enunciado |
 
 ## Integração entre funcionalidades
 
