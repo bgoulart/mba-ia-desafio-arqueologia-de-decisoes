@@ -1,0 +1,53 @@
+@startuml horalis-c3
+!include <C4/C4_Component>
+
+title Horalis - C4 nível 3: componentes do container app
+
+Person(equipe, "Equipe da clínica")
+Person(paciente, "Paciente")
+Container(nginx, "nginx", "nginx 1.27")
+ContainerDb(postgres, "postgres", "PostgreSQL 16")
+ContainerDb(redis, "redis", "Redis 7.2")
+ContainerDb(s3, "s3", "Armazenamento S3")
+Container(worker, "worker", "Laravel queue:work", "Executa o mesmo código do app")
+System_Ext(whatsapp, "WhatsApp Cloud API", "Meta")
+System_Ext(twilio, "Twilio", "Envio de SMS")
+
+Container_Boundary(app, "app (PHP 8.2 FPM, Laravel 10)") {
+  Component(painel, "Painel web", "Controllers e Blade", "Telas da clínica")
+  Component(api, "API v1 do paciente", "REST/JSON, Sanctum", "Horários e agendamentos")
+  Component(tenancy, "Tenancy", "Middleware e escopo global", "Isola os dados por clínica")
+  Component(disp, "Disponibilidade", "Serviço PHP", "Horários livres e conflitos")
+  Component(lembretes, "Lembretes", "Comando, job e canais", "Enfileira e envia")
+  Component(anexos, "Anexos", "Flysystem S3", "Grava e entrega arquivos")
+  Component(eventos, "Eventos de status e lista de espera", "Eventos Laravel", "Reage à mudança de status")
+  Component(cripto, "Criptografia de dados do paciente", "Cast encrypted e HMAC-SHA256", "CPF e notas")
+  Component(relatorio, "Relatório de faltas", "Comando de console", "Taxa de faltas")
+}
+
+Rel(equipe, nginx, "Usa o painel", "HTTP")
+Rel(paciente, nginx, "Chama a API", "HTTP/JSON")
+Rel(nginx, painel, "Encaminha", "FastCGI")
+Rel(nginx, api, "Encaminha", "FastCGI")
+Rel(painel, tenancy, "Define a clínica", "Middleware")
+Rel(api, tenancy, "Define a clínica", "Middleware")
+Rel(painel, disp, "Valida horários", "Chamada PHP")
+Rel(api, disp, "Consulta horários", "Chamada PHP")
+Rel(painel, anexos, "Envia e baixa", "Chamada PHP")
+Rel(painel, eventos, "Dispara mudança de status", "Evento Laravel")
+Rel(api, eventos, "Dispara mudança de status", "Evento Laravel")
+Rel(painel, cripto, "Grava e busca pacientes", "Eloquent")
+Rel(painel, postgres, "Lê e grava", "SQL")
+Rel(api, postgres, "Lê e grava", "SQL")
+Rel(eventos, postgres, "Marca a lista de espera", "SQL")
+Rel(relatorio, postgres, "Lê", "SQL")
+Rel(anexos, s3, "Grava e assina URL", "API S3")
+Rel(anexos, postgres, "Registra metadados", "SQL")
+Rel(lembretes, postgres, "Seleciona e marca", "SQL")
+Rel(lembretes, redis, "Fila e trava", "RESP")
+Rel(worker, lembretes, "Executa o job de envio", "PHP")
+Rel(lembretes, whatsapp, "Envia", "HTTPS/JSON")
+Rel(lembretes, twilio, "Envia SMS", "HTTPS")
+
+SHOW_LEGEND()
+@enduml
