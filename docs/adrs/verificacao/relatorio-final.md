@@ -1,20 +1,20 @@
 # Relatório de verificação final
 
-- commit verificado: `9cb9d9d`
+- commit verificado: `8cf2420`
 - data: 2026-12-24
-- resumo: 40 aprovados, 1 reprovado, 2 pendentes do usuário
-- resultado geral: **reprovado**
+- resumo: 41 aprovados, 0 reprovado, 2 pendentes do usuário
+- resultado geral: **pendente do usuário** (nenhum critério reprovado)
 
 ## Pendências do usuário
 
-1. Decidir sobre o `.gitignore`: um commit novo que o devolva ao conteúdo de `683762f` zera o diff. A linha `.claude` pode ir para `.git/info/exclude`.
-2. Revisar a lista de candidatos e ler as ADRs: nada passou por revisão humana.
-3. Fazer o push e conferir o Mermaid no GitHub.
+1. Revisar a lista de candidatos e ler as ADRs: nada passou por revisão humana.
+2. Fazer o push e conferir o Mermaid no GitHub.
 
 ## Limites desta verificação
 
 - Os ensaios em clones descartáveis previstos no contrato da F08 (arquivo fora do escopo, diagrama inválido, base não ancestral) não foram feitos.
 - A aplicação não foi executada.
+- O histórico mantém dois commits que tocam o `.gitignore` (o que acrescentou a linha e o que a desfez). O contrato da F07 e da F08 pede que nenhum commit o inclua; isso só se resolveria reescrevendo o histórico, o que o enunciado proíbe.
 - Quem escreveu também conferiu.
 
 ## F01. Mapeamento de fontes e evidências
@@ -86,7 +86,7 @@
 | Critério | Veredito | Evidência |
 |---|---|---|
 | `git merge-base --is-ancestor 683762f main` retorna 0. | aprovado | código de saída 0 |
-| `git diff --stat 683762f main -- . ':!docs/adrs' ':!docs/HLD.md' ':!docs/c4' ':!README.md'` não lista arquivos. | reprovado | lista `.gitignore | 1 +`, commitado em `0595368` a pedido do usuário. Origem: commit dos specs |
+| `git diff --stat 683762f main -- . ':!docs/adrs' ':!docs/HLD.md' ':!docs/c4' ':!README.md'` não lista arquivos. | aprovado | saída vazia. A linha `.claude`, commitada em `0595368`, foi desfeita em um commit novo |
 | Todos os critérios de F01 a F07 foram conferidos e o relatório foi entregue ao usuário. | aprovado | este relatório |
 | Nenhum push foi feito pela IA. | aprovado | `git ls-remote origin refs/heads/main` em `683762f`; reflog sem "update by push" |
 
