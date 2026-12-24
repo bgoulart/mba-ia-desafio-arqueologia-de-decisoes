@@ -1,6 +1,6 @@
 # Relatório de verificação final
 
-- commit verificado: `8cf2420`
+- commit verificado: `b93704c`
 - data: 2026-12-24
 - resumo: 41 aprovados, 0 reprovado, 2 pendentes do usuário
 - resultado geral: **pendente do usuário** (nenhum critério reprovado)
@@ -10,9 +10,18 @@
 1. Revisar a lista de candidatos e ler as ADRs: nada passou por revisão humana.
 2. Fazer o push e conferir o Mermaid no GitHub.
 
+## Ensaios em clones descartáveis
+
+| Caso | Resultado |
+|---|---|
+| arquivo alterado em `app/` e commitado | `fora do escopo: app/Models/Tenant.php` |
+| `.puml` com erro de sintaxe | `-checkonly` saiu com 200 |
+| histórico órfão no lugar da `main` | `git merge-base --is-ancestor` saiu com 1 |
+
+O repositório original ficou inalterado.
+
 ## Limites desta verificação
 
-- Os ensaios em clones descartáveis previstos no contrato da F08 (arquivo fora do escopo, diagrama inválido, base não ancestral) não foram feitos.
 - A aplicação não foi executada.
 - O histórico mantém dois commits que tocam o `.gitignore` (o que acrescentou a linha e o que a desfez). O contrato da F07 e da F08 pede que nenhum commit o inclua; isso só se resolveria reescrevendo o histórico, o que o enunciado proíbe.
 - Quem escreveu também conferiu.
@@ -31,8 +40,8 @@
 | Critério | Veredito | Evidência |
 |---|---|---|
 | Cada candidato tem avaliação dos 3 Es e evidência. | aprovado | tabela da triagem: 3 Es com motivo e evidência em cada linha |
-| Há de 8 a 16 selecionados e pelo menos 4 descartados. | aprovado | 16 selecionados e 10 descartados |
-| O usuário aprovou a lista antes da primeira ADR. | pendente do usuário | a execução foi delegada e a lista não foi revisada. Revisar `docs/adrs/triagem/triagem-de-candidatos.md` e confirmar, cortar ou acrescentar |
+| Há de 8 a 16 selecionados e pelo menos 4 descartados. | aprovado | 16 selecionados e 11 descartados |
+| O usuário aprovou a lista antes da primeira ADR. | pendente do usuário | a execução foi delegada; a lista foi apresentada depois das ADRs, sem aprovação expressa. Uma aprovação agora não muda a ordem: cabe a você dizer se a delegação conta. Revisar `docs/adrs/triagem/triagem-de-candidatos.md` e confirmar, cortar ou acrescentar |
 
 ## F03. ADRs reconstruídas
 
@@ -53,7 +62,7 @@
 |---|---|---|
 | Todas as ADRs aparecem em ordem, com número, título, status, data e link. | aprovado | script: as 16 linhas do índice iguais aos metadados |
 | O Mermaid renderiza no GitHub e coincide com os metadados, sem faltas nem sobras. | pendente do usuário | setas conferem com os metadados (script); a renderização só pode ser vista após o push. Abrir `docs/adrs/README.md` no GitHub |
-| Há pelo menos 4 descartes, cada um com evidência e justificativa pelos 3 Es. | aprovado | 10 descartes com hash e avaliação dos 3 Es |
+| Há pelo menos 4 descartes, cada um com evidência e justificativa pelos 3 Es. | aprovado | 11 descartes com hash e avaliação dos 3 Es |
 
 ## F05. HLD do estado atual
 
@@ -78,7 +87,7 @@
 |---|---|---|
 | Lista ferramentas e papéis, e a ordem de trabalho. | aprovado | seções de ferramentas e de ordem de trabalho do `README.md` |
 | Tem pelo menos 2 prompts em blocos de código. | aprovado | 3 blocos, mensagens enviadas na sessão, com cortes marcados |
-| Tem pelo menos 2 erros reais da IA, com evidência e correção. | aprovado | 3 erros, todos em `erros-da-ia.md` |
+| Tem pelo menos 2 erros reais da IA, com evidência e correção. | aprovado | 3 erros, todos entre os 6 de `erros-da-ia.md` |
 | Explica a localização e a ordem de leitura. | aprovado | seção "Onde está cada parte" |
 
 ## F08. Verificação final
@@ -96,11 +105,11 @@
 |---|---|---|
 | Todo candidato de F02 aponta para itens do inventário, das divergências ou das lacunas de F01. | aprovado | cada candidato cita itens `EV`/`DIV`/`LAC` |
 | Cada decisão aprovada em F02 tem exatamente uma ADR em F03, e não há ADR fora da lista. | aprovado | 16 títulos selecionados iguais aos das 16 ADRs |
-| Os descartes de F02 aparecem no índice (F04). | aprovado | 10 nomes no índice |
+| Os descartes de F02 aparecem no índice (F04). | aprovado | 11 nomes no índice |
 | Número, título, status, data, link e relações no índice (F04) são iguais aos das ADRs (F03). | aprovado | script sobre linhas e setas |
 | Componentes, containers, integrações, modelo de dados e interfaces do HLD (F05) correspondem ao retrato do HEAD (F01). | aprovado | leitura do HLD contra `retrato-head.md` |
 | Links, motivos e consequências citados no HLD (F05) concordam com as ADRs (F03), sem apresentar Needs Input como resposta. | aprovado | leitura do HLD contra as ADRs; AWS e e-mail seguem `Needs Input` |
 | Containers e componentes dos `.puml` (F06) correspondem ao retrato de F01 e à lista do HLD (F05). | aprovado | mesmos 7 containers e 9 componentes |
-| Os descartes (F02) citados no README (F07) coincidem com os do índice. | aprovado | 10 nomes iguais |
+| Os descartes (F02) citados no README (F07) coincidem com os do índice. | aprovado | 11 nomes iguais |
 | Os caminhos para ADRs, índice, HLD e C4 no README (F07) abrem os arquivos produzidos por F03 a F06. | aprovado | script: links resolvem |
 | A verificação (F08) lê as versões finais das ADRs, do índice, do HLD, dos `.puml` e do README. | aprovado | conferência feita sobre o commit anotado, com árvore limpa |
